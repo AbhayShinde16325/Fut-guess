@@ -83,9 +83,18 @@ $$;
 revoke all on function public.cleanup_expired_rate_limits(integer) from public, anon, authenticated;
 grant execute on function public.cleanup_expired_rate_limits(integer) to service_role;
 
-select cron.schedule(
-  'cleanup-expired-api-rate-limits',
-  '*/15 * * * *',
-  'select public.cleanup_expired_rate_limits(5000);'
-) where exists (select 1 from pg_extension where extname = 'pg_cron')
-  and not exists (select 1 from cron.job where jobname = 'cleanup-expired-api-rate-limits');
+-- Guard cron access behind to_regclass so the migration succeeds when pg_cron is disabled.
+do $$
+declare
+  v_job_exists boolean;
+begin
+  if to_regclass('cron.job') is not null then
+    execute 'select exists (select 1 from cron.job where jobname = $1)'
+      into v_job_exists using 'cleanup-expired-api-rate-limits';
+    if not v_job_exists then
+      execute 'select cron.schedule($1, $2, $3)'
+        using 'cleanup-expired-api-rate-limits', '*/15 * * * *', 'select public.cleanup_expired_rate_limits(5000);';
+    end if;
+  end if;
+end;
+$$;
