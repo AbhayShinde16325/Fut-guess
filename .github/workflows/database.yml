@@ -23,4 +23,4 @@ jobs:
           test -n "$SUPABASE_PROJECT_ID"
           supabase link --project-ref "$SUPABASE_PROJECT_ID"
           supabase db push --dry-run --remote
-          supabase db push --remote
+          supabase db push --remote --yes
