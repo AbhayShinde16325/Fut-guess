@@ -225,6 +225,17 @@ export function useRoom(roomCode?: string): UseRoomResult {
     const next = setActiveSession(normalizedCode, playerId);
     if (next) {
       setBundle(next);
+      // Patch local "you" immediately so same-device pass/turn controls don't wait on a network refresh.
+      const current = stateRef.current;
+      const player = current?.players.find((p) => p.id === playerId);
+      if (current && player) {
+        const patched: PublicRoomState = {
+          ...current,
+          you: { playerId: player.id, playerNumber: player.playerNumber, isCreator: player.isCreator },
+        };
+        stateRef.current = patched;
+        setState(patched);
+      }
       await refresh();
     }
   }, [normalizedCode, refresh]);
@@ -371,17 +382,18 @@ export function useRoom(roomCode?: string): UseRoomResult {
         : b.sessions.find((x) => x.playerId === b.activePlayerId) ?? b.sessions[0] ?? null;
     if (!sessionToUse) return;
     try {
-      await api.timeout({
+      const response = await api.timeout({
         roomCode: sessionToUse.roomCode,
         playerId: sessionToUse.playerId,
         matchId: current.match.id,
         turnNumber: current.match.turnNumber,
       });
-      await refresh();
+      if (response.state) applyActionState(response.state);
+      else await refresh();
     } catch {
       // Timeout claims are best-effort; next refresh/poll will reconcile.
     }
-  }, [refresh, normalizedCode, bundle]);
+  }, [applyActionState, refresh, normalizedCode, bundle]);
 
   const requestRematch = useCallback(async (categoryId: string) => {
     setActionError(null);

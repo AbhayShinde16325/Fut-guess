@@ -6,6 +6,7 @@ import { ensureRequestId, handleError, ok, requireMethod, badRequest } from '../
 import { readJsonBody } from '../../_lib/request.js';
 import { logger } from '../../_lib/logger.js';
 import { rateLimitOrThrow, getClientIp } from '../../_lib/rateLimit.js';
+import { getPublicRoomState } from '../../_lib/state.js';
 
 const schema = z.object({
   roomCode: z.string().trim().length(6),
@@ -39,7 +40,13 @@ export default async function handler(req: VercelRequest, res: VercelResponse): 
       logger.info('match.timeout', { turnNumber: input.turnNumber, applied: Boolean(row?.applied) });
     }
 
-    ok(res, { ok: true, matchStatus: row?.match_status ?? 'active', alreadyResolved: !row?.applied });
+    try {
+      const state = await getPublicRoomState(input.roomCode, input.playerId);
+      ok(res, { ok: true, matchStatus: row?.match_status ?? 'active', alreadyResolved: !row?.applied, state });
+    } catch (stateError) {
+      logger.warn('match.timeout_state_fetch_failed', {}, stateError);
+      ok(res, { ok: true, matchStatus: row?.match_status ?? 'active', alreadyResolved: !row?.applied });
+    }
   } catch (err) {
     handleError(res, err);
   }

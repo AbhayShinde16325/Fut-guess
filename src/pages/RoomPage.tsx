@@ -100,11 +100,11 @@ export function RoomPage() {
     const left = secondsLeft(match.turnDeadlineAt, nowMs);
     if (left > 0) return;
     if (timeoutFiredRef.current === key) return;
-    // Only the active player claims timeout to avoid duplicate noise; server is idempotent anyway.
-    if (match.currentPlayerId !== you.playerId) return;
+    // In same-device mode either local session can claim; online only the active player claims to avoid noise.
+    if (!isSameDevice && match.currentPlayerId !== you.playerId) return;
     timeoutFiredRef.current = key;
     void room.claimTimeout();
-  }, [match, nowMs, room, you]);
+  }, [match, nowMs, room, you, isSameDevice]);
 
   // Best-effort image caching (non-blocking, does not affect turn speed).
   useEffect(() => {
@@ -199,6 +199,8 @@ export function RoomPage() {
       recordPerformanceMetric('guess_to_state_visible_ms', performance.now() - submittedAt);
     } catch (err) {
       room.setActionError(friendlyApiMessage(err, 'Could not submit answer.'));
+      // Recover if the server committed the turn but the response/state refresh was lost.
+      await room.refresh().catch(() => {});
     } finally {
       setSubmitBusy(false);
     }
@@ -534,8 +536,8 @@ export function RoomPage() {
               <p className="mt-3 max-w-md text-muted">
                 Hand the device to {activePlayer?.displayName ?? 'the next player'}. Don’t show the answer screen until they’re ready.
               </p>
-              <button type="button" className="btn-primary mt-8 px-8" onClick={() => setAckedTurnKey(turnKey)}>
-                I’m {activePlayer?.displayName ?? 'ready'}
+              <button type="button" className="btn-primary mt-8 px-8" onClick={() => { setAckedTurnKey(turnKey); if (activePlayer) void room.activatePlayer(activePlayer.id); }}>
+                I&apos;m {activePlayer?.displayName ?? 'ready'}
               </button>
             </motion.div>
           )}

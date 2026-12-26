@@ -83,7 +83,7 @@ export const api = {
   submitAnswer(input: SubmitAnswerRequest): Promise<SubmitAnswerResponse> {
     return request('/api/matches/submit', { method: 'POST', body: JSON.stringify(input) });
   },
-  timeout(input: TimeoutRequest): Promise<{ ok: boolean; matchStatus: string }> {
+  timeout(input: TimeoutRequest): Promise<{ ok: boolean; matchStatus: string; state?: PublicRoomState }> {
     return request('/api/matches/timeout', { method: 'POST', body: JSON.stringify(input) });
   },
   reportImageFailure(input: { roomCode: string; playerId: string; matchId: string; turnNumber: number }): Promise<{ ok: boolean }> {
