@@ -8,3 +8,6 @@ interface ImportMetaEnv {
 interface ImportMeta {
   readonly env: ImportMetaEnv;
 }
+
+declare const __CLIENT_SUPABASE_URL__: string;
+declare const __CLIENT_SUPABASE_ANON_KEY__: string;
