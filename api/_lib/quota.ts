@@ -1,7 +1,7 @@
-import { getSupabaseAdmin } from './supabaseAdmin';
-import { getEnv } from './env';
-import { HttpError } from './http';
-import { logger } from './logger';
+import { getSupabaseAdmin } from './supabaseAdmin.js';
+import { getEnv } from './env.js';
+import { HttpError } from './http.js';
+import { logger } from './logger.js';
 
 export type QuotaReservation = {
   allowed: boolean;

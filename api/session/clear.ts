@@ -1,9 +1,9 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { z } from 'zod';
-import { clearGuestTokenCookie } from '../_lib/auth';
-import { ensureRequestId, handleError, ok, requireMethod } from '../_lib/http';
-import { readJsonBody } from '../_lib/request';
-import { getClientIp, rateLimitOrThrow } from '../_lib/rateLimit';
+import { clearGuestTokenCookie } from '../_lib/auth.js';
+import { ensureRequestId, handleError, ok, requireMethod } from '../_lib/http.js';
+import { readJsonBody } from '../_lib/request.js';
+import { getClientIp, rateLimitOrThrow } from '../_lib/rateLimit.js';
 
 const schema = z.object({ playerIds: z.array(z.string().uuid()).min(1).max(2) });
 

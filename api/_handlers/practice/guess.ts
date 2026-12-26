@@ -1,11 +1,11 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { z } from 'zod';
-import { getSupabaseAdmin } from '../../_lib/supabaseAdmin';
-import { ensureRequestId, handleError, HttpError, json, requireMethod } from '../../_lib/http';
-import { readJsonBody } from '../../_lib/request';
-import { getClientIp, rateLimitOrThrow } from '../../_lib/rateLimit';
-import { evaluatePracticeGuess } from '../../_lib/practice';
-import { logger } from '../../_lib/logger';
+import { getSupabaseAdmin } from '../../_lib/supabaseAdmin.js';
+import { ensureRequestId, handleError, HttpError, json, requireMethod } from '../../_lib/http.js';
+import { readJsonBody } from '../../_lib/request.js';
+import { getClientIp, rateLimitOrThrow } from '../../_lib/rateLimit.js';
+import { evaluatePracticeGuess } from '../../_lib/practice.js';
+import { logger } from '../../_lib/logger.js';
 
 const schema = z.object({ challengeId: z.string().uuid(), answer: z.string().trim().min(1).max(80) });
 

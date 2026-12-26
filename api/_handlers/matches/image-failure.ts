@@ -1,11 +1,11 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { z } from 'zod';
-import { authenticatePlayer, getGuestTokenFromCookie } from '../../_lib/auth';
-import { endMatchAsTechnicalFailure, getMatchById, getRoomPlayers } from '../../_lib/game';
-import { ensureRequestId, handleError, HttpError, ok, requireMethod } from '../../_lib/http';
-import { readJsonBody } from '../../_lib/request';
-import { rateLimitOrThrow, getClientIp } from '../../_lib/rateLimit';
-import { logger } from '../../_lib/logger';
+import { authenticatePlayer, getGuestTokenFromCookie } from '../../_lib/auth.js';
+import { endMatchAsTechnicalFailure, getMatchById, getRoomPlayers } from '../../_lib/game.js';
+import { ensureRequestId, handleError, HttpError, ok, requireMethod } from '../../_lib/http.js';
+import { readJsonBody } from '../../_lib/request.js';
+import { rateLimitOrThrow, getClientIp } from '../../_lib/rateLimit.js';
+import { logger } from '../../_lib/logger.js';
 
 const bodySchema = z.object({
   roomCode: z.string().trim().length(6),

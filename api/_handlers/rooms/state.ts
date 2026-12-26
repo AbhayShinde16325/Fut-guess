@@ -1,10 +1,10 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { z } from 'zod';
-import { authenticatePlayer, getGuestTokenFromCookie } from '../../_lib/auth';
-import { getPublicRoomState } from '../../_lib/state';
-import { readJsonBody } from '../../_lib/request';
-import { ensureRequestId, handleError, ok, requireMethod } from '../../_lib/http';
-import { rateLimitOrThrow, getClientIp } from '../../_lib/rateLimit';
+import { authenticatePlayer, getGuestTokenFromCookie } from '../../_lib/auth.js';
+import { getPublicRoomState } from '../../_lib/state.js';
+import { readJsonBody } from '../../_lib/request.js';
+import { ensureRequestId, handleError, ok, requireMethod } from '../../_lib/http.js';
+import { rateLimitOrThrow, getClientIp } from '../../_lib/rateLimit.js';
 
 const schema = z.object({
   roomCode: z.string().trim().length(6),

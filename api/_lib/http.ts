@@ -1,8 +1,8 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import crypto from 'node:crypto';
 import { ZodError } from 'zod';
-import { logger } from './logger';
-import { captureServerError } from './monitoring';
+import { logger } from './logger.js';
+import { captureServerError } from './monitoring.js';
 
 export class HttpError extends Error {
   status: number;

@@ -1,11 +1,11 @@
-import { getSupabaseAdmin } from './supabaseAdmin';
-import { getPlayerCatalogProvider, getTurnSeconds } from './env';
-import { getCategory } from '../../shared/categories';
-import { HttpError } from './http';
-import { logger } from './logger';
-import { cachePlayerImage, getCachedImage, markImageCacheFailure } from './imageCache';
-import type { MatchStatus } from '../../shared/types';
-import { difficultyForRound } from './difficulty';
+import { getSupabaseAdmin } from './supabaseAdmin.js';
+import { getPlayerCatalogProvider, getTurnSeconds } from './env.js';
+import { getCategory } from '../../shared/categories.js';
+import { HttpError } from './http.js';
+import { logger } from './logger.js';
+import { cachePlayerImage, getCachedImage, markImageCacheFailure } from './imageCache.js';
+import type { MatchStatus } from '../../shared/types.js';
+import { difficultyForRound } from './difficulty.js';
 
 type MatchRow = {
   id: string;

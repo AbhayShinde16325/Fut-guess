@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
-import { ROOM_CODE_ALPHABET, ROOM_CODE_LENGTH } from '../../shared/constants';
-import { getSupabaseAdmin } from './supabaseAdmin';
-import { unauthorized, forbidden, notFound } from './http';
+import { ROOM_CODE_ALPHABET, ROOM_CODE_LENGTH } from '../../shared/constants.js';
+import { getSupabaseAdmin } from './supabaseAdmin.js';
+import { unauthorized, forbidden, notFound } from './http.js';
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 
 function guestCookieName(playerId: string): string {

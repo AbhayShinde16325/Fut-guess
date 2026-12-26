@@ -1,14 +1,14 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { z } from 'zod';
 import crypto from 'node:crypto';
-import { authenticatePlayer, assertCreator, getGuestTokenFromCookie } from '../../_lib/auth';
-import { getSupabaseAdmin } from '../../_lib/supabaseAdmin';
-import { createTurnForMatch, endMatchAsTechnicalFailure, createMatchShell } from '../../_lib/game';
-import { ensureRequestId, handleError, ok, requireMethod, conflict } from '../../_lib/http';
-import { readJsonBody } from '../../_lib/request';
-import { logger } from '../../_lib/logger';
-import { rateLimitOrThrow, getClientIp } from '../../_lib/rateLimit';
-import { getPublicRoomState } from '../../_lib/state';
+import { authenticatePlayer, assertCreator, getGuestTokenFromCookie } from '../../_lib/auth.js';
+import { getSupabaseAdmin } from '../../_lib/supabaseAdmin.js';
+import { createTurnForMatch, endMatchAsTechnicalFailure, createMatchShell } from '../../_lib/game.js';
+import { ensureRequestId, handleError, ok, requireMethod, conflict } from '../../_lib/http.js';
+import { readJsonBody } from '../../_lib/request.js';
+import { logger } from '../../_lib/logger.js';
+import { rateLimitOrThrow, getClientIp } from '../../_lib/rateLimit.js';
+import { getPublicRoomState } from '../../_lib/state.js';
 
 const schema = z.object({
   roomCode: z.string().trim().length(6),

@@ -1,4 +1,4 @@
-import { isAnswerCorrect } from './answers';
+import { isAnswerCorrect } from './answers.js';
 
 export function evaluatePracticeGuess(params: {
   answer: string;

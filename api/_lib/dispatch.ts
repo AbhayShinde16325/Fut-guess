@@ -1,5 +1,5 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { badRequest, handleError } from './http';
+import { badRequest, handleError } from './http.js';
 
 type Handler = (req: VercelRequest, res: VercelResponse) => Promise<void>;
 

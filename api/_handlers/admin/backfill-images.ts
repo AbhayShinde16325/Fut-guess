@@ -1,16 +1,16 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { z } from 'zod';
-import { ensureRequestId, handleError, ok, requireMethod, unauthorized, badRequest } from '../../_lib/http';
-import { readJsonBody } from '../../_lib/request';
-import { getSupabaseAdmin } from '../../_lib/supabaseAdmin';
-import { syncCatalogFromCachedPages } from '../../_lib/playerCatalog';
-import { cachePlayerImage, markImageCacheFailure, getCachedImage } from '../../_lib/imageCache';
-import { fetchPlayersPage } from '../../_lib/footballApi';
-import { getCategory, CATEGORIES } from '../../../shared/categories';
-import { logger } from '../../_lib/logger';
+import { ensureRequestId, handleError, ok, requireMethod, unauthorized, badRequest } from '../../_lib/http.js';
+import { readJsonBody } from '../../_lib/request.js';
+import { getSupabaseAdmin } from '../../_lib/supabaseAdmin.js';
+import { syncCatalogFromCachedPages } from '../../_lib/playerCatalog.js';
+import { cachePlayerImage, markImageCacheFailure, getCachedImage } from '../../_lib/imageCache.js';
+import { fetchPlayersPage } from '../../_lib/footballApi.js';
+import { getCategory, CATEGORIES } from '../../../shared/categories.js';
+import { logger } from '../../_lib/logger.js';
 import crypto from 'node:crypto';
-import { getClientIp, rateLimitOrThrow } from '../../_lib/rateLimit';
-import { getPlayerCatalogProvider } from '../../_lib/env';
+import { getClientIp, rateLimitOrThrow } from '../../_lib/rateLimit.js';
+import { getPlayerCatalogProvider } from '../../_lib/env.js';
 
 const schema = z.object({
   action: z.enum(['sync_catalog', 'cache_images', 'warm_game_pool', 'import_pages', 'status']),

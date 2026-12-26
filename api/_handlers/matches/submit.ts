@@ -1,15 +1,15 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { z } from 'zod';
-import { authenticatePlayer, getGuestTokenFromCookie } from '../../_lib/auth';
-import { getSupabaseAdmin } from '../../_lib/supabaseAdmin';
-import { isAnswerCorrect } from '../../_lib/answers';
-import { createTurnForMatch, endMatchAsTechnicalFailure, getRoomPlayers, getOpponentId } from '../../_lib/game';
-import { ensureRequestId, handleError, ok, requireMethod, conflict, badRequest } from '../../_lib/http';
-import { readJsonBody } from '../../_lib/request';
-import { MAX_ANSWER_LENGTH } from '../../../shared/constants';
-import { logger } from '../../_lib/logger';
-import { rateLimitOrThrow, getClientIp } from '../../_lib/rateLimit';
-import { getPublicRoomState } from '../../_lib/state';
+import { authenticatePlayer, getGuestTokenFromCookie } from '../../_lib/auth.js';
+import { getSupabaseAdmin } from '../../_lib/supabaseAdmin.js';
+import { isAnswerCorrect } from '../../_lib/answers.js';
+import { createTurnForMatch, endMatchAsTechnicalFailure, getRoomPlayers, getOpponentId } from '../../_lib/game.js';
+import { ensureRequestId, handleError, ok, requireMethod, conflict, badRequest } from '../../_lib/http.js';
+import { readJsonBody } from '../../_lib/request.js';
+import { MAX_ANSWER_LENGTH } from '../../../shared/constants.js';
+import { logger } from '../../_lib/logger.js';
+import { rateLimitOrThrow, getClientIp } from '../../_lib/rateLimit.js';
+import { getPublicRoomState } from '../../_lib/state.js';
 
 async function respondWithState(
   res: VercelResponse,

@@ -1,8 +1,8 @@
 import crypto from 'node:crypto';
-import { getEnv } from './env';
-import { getSupabaseAdmin } from './supabaseAdmin';
-import { logger } from './logger';
-import { HttpError } from './http';
+import { getEnv } from './env.js';
+import { getSupabaseAdmin } from './supabaseAdmin.js';
+import { logger } from './logger.js';
+import { HttpError } from './http.js';
 
 type LocalBucket = { windowStart: number; count: number; expiresAt: number };
 const localFallbackBuckets = new Map<string, LocalBucket>();

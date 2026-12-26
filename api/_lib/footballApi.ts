@@ -1,9 +1,9 @@
-import { getApiFootballKey } from './env';
-import { HttpError } from './http';
-import { logger } from './logger';
-import { getSupabaseAdmin } from './supabaseAdmin';
-import { reserveApiFootballRequest } from './quota';
-import { upsertPlayersFromApiPage } from './playerCatalog';
+import { getApiFootballKey } from './env.js';
+import { HttpError } from './http.js';
+import { logger } from './logger.js';
+import { getSupabaseAdmin } from './supabaseAdmin.js';
+import { reserveApiFootballRequest } from './quota.js';
+import { upsertPlayersFromApiPage } from './playerCatalog.js';
 
 const API_BASE = 'https://v3.football.api-sports.io';
 

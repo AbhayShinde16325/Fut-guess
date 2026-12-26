@@ -1,6 +1,6 @@
-import { getSupabaseAdmin } from './supabaseAdmin';
-import { notFound } from './http';
-import type { PublicMatchState, PublicPlayer, PublicRematchState, PublicRoomState } from '../../shared/types';
+import { getSupabaseAdmin } from './supabaseAdmin.js';
+import { notFound } from './http.js';
+import type { PublicMatchState, PublicPlayer, PublicRematchState, PublicRoomState } from '../../shared/types.js';
 
 type RoomRow = { id: string; room_code: string; category_id: string; status: string; mode: 'online' | 'same_device'; created_at: string; created_by_player_id: string | null };
 type PlayerRow = { id: string; player_number: 1 | 2; display_name: string; connection_status: 'connected' | 'disconnected'; is_creator: boolean };

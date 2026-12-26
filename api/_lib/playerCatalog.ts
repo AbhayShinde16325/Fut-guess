@@ -1,8 +1,8 @@
-import { getSupabaseAdmin } from './supabaseAdmin';
-import { buildAcceptedAnswers } from './answers';
-import { logger } from './logger';
-import { getCategory } from '../../shared/categories';
-import type { ApiFootballPlayer } from './footballApi';
+import { getSupabaseAdmin } from './supabaseAdmin.js';
+import { buildAcceptedAnswers } from './answers.js';
+import { logger } from './logger.js';
+import { getCategory } from '../../shared/categories.js';
+import type { ApiFootballPlayer } from './footballApi.js';
 
 function normalizeText(s: string): string {
   return s

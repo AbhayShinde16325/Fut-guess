@@ -1,10 +1,10 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { z } from 'zod';
-import { ensureRequestId, handleError, ok, requireMethod } from '../_lib/http';
-import { readJsonBody } from '../_lib/request';
-import { rateLimitOrThrow, getClientIp } from '../_lib/rateLimit';
-import { logger } from '../_lib/logger';
-import { CATEGORIES } from '../../shared/categories';
+import { ensureRequestId, handleError, ok, requireMethod } from '../_lib/http.js';
+import { readJsonBody } from '../_lib/request.js';
+import { rateLimitOrThrow, getClientIp } from '../_lib/rateLimit.js';
+import { logger } from '../_lib/logger.js';
+import { CATEGORIES } from '../../shared/categories.js';
 
 const schema = z.object({
   event: z.enum([

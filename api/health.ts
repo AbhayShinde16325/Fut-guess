@@ -1,8 +1,8 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { getSupabaseAdmin } from './_lib/supabaseAdmin';
-import { logger } from './_lib/logger';
-import { ensureRequestId } from './_lib/http';
-import { getEnv } from './_lib/env';
+import { getSupabaseAdmin } from './_lib/supabaseAdmin.js';
+import { logger } from './_lib/logger.js';
+import { ensureRequestId } from './_lib/http.js';
+import { getEnv } from './_lib/env.js';
 
 export default async function handler(req: VercelRequest, res: VercelResponse): Promise<void> {
   const requestId = ensureRequestId(req, res);

@@ -1,6 +1,6 @@
-import { getSupabaseAdmin } from './supabaseAdmin';
-import { getEnv } from './env';
-import { logger } from './logger';
+import { getSupabaseAdmin } from './supabaseAdmin.js';
+import { getEnv } from './env.js';
+import { logger } from './logger.js';
 
 const ALLOWED_IMAGE_HOSTS = new Set([
   'media.api-sports.io',

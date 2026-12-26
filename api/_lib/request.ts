@@ -1,5 +1,5 @@
 import type { VercelRequest } from '@vercel/node';
-import { badRequest, HttpError } from './http';
+import { badRequest, HttpError } from './http.js';
 
 const MAX_JSON_BODY_BYTES = 64 * 1024;
 
