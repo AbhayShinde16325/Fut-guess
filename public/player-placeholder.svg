@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Player image unavailable">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#173127"/>
+      <stop offset="100%" stop-color="#0d1a16"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <circle cx="256" cy="190" r="78" fill="#29453a"/>
+  <path d="M96 456c18-86 84-136 160-136s142 50 160 136" fill="#29453a"/>
+  <text x="256" y="492" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" fill="#cfe7a8">Image unavailable</text>
+</svg>

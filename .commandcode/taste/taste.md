@@ -1,0 +1,2 @@
+- For substantial UI animation work, prefers using a well-suited motion library rather than implementing the motion entirely in CSS. Confidence: 0.88
+- When providing a website as a UI reference, prefers a close, high-fidelity recreation of its design rather than a loose stylistic interpretation. Confidence: 0.82

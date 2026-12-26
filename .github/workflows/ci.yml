@@ -1,0 +1,34 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run lint
+      - run: npm run build
+      - name: Start local Supabase and validate migrations
+        run: |
+          supabase start
+          supabase db lint --local
+      - name: Stop local Supabase
+        if: always()
+        run: supabase stop --no-backup
+      # Gate shipped/production dependencies; remaining advisories are dev-only
+      # transitive packages inside @vercel/node / @sentry bundler tooling.
+      - run: npm audit --omit=dev --audit-level=high
