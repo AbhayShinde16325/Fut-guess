@@ -42,3 +42,5 @@ supabase/.temp/
 # Misc local
 body.json
 *.local
+
+.commandcode/
