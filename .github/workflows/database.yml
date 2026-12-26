@@ -21,6 +21,6 @@ jobs:
           SUPABASE_PROJECT_ID: ${{ vars.SUPABASE_PROJECT_ID }}
         run: |
           test -n "$SUPABASE_PROJECT_ID"
-          supabase link --project-ref "$SUPABASE_PROJECT_ID" --password "$SUPABASE_DB_PASSWORD"
-          supabase db push --dry-run
-          supabase db push
+          supabase link --project-ref "$SUPABASE_PROJECT_ID"
+          supabase db push --dry-run --remote
+          supabase db push --remote
