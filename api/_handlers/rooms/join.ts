@@ -1,13 +1,13 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { z } from 'zod';
 import crypto from 'node:crypto';
-import { getSupabaseAdmin } from '../_lib/supabaseAdmin';
-import { generateGuestToken, hashToken, setGuestTokenCookie } from '../_lib/auth';
-import { ensureRequestId, handleError, ok, requireMethod, notFound, conflict } from '../_lib/http';
-import { readJsonBody } from '../_lib/request';
-import { MAX_DISPLAY_NAME_LENGTH } from '../../shared/constants';
-import { logger } from '../_lib/logger';
-import { rateLimitOrThrow, getClientIp } from '../_lib/rateLimit';
+import { getSupabaseAdmin } from '../../_lib/supabaseAdmin';
+import { generateGuestToken, hashToken, setGuestTokenCookie } from '../../_lib/auth';
+import { ensureRequestId, handleError, ok, requireMethod, notFound, conflict } from '../../_lib/http';
+import { readJsonBody } from '../../_lib/request';
+import { MAX_DISPLAY_NAME_LENGTH } from '../../../shared/constants';
+import { logger } from '../../_lib/logger';
+import { rateLimitOrThrow, getClientIp } from '../../_lib/rateLimit';
 
 const schema = z.object({
   roomCode: z.string().trim().length(6),

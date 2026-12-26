@@ -1,9 +1,9 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { ensureRequestId, handleError, ok, requireMethod, unauthorized } from '../_lib/http';
+import { ensureRequestId, handleError, ok, requireMethod, unauthorized } from '../../_lib/http';
 import crypto from 'node:crypto';
-import { getSupabaseAdmin } from '../_lib/supabaseAdmin';
-import { logger } from '../_lib/logger';
-import { getClientIp, rateLimitOrThrow } from '../_lib/rateLimit';
+import { getSupabaseAdmin } from '../../_lib/supabaseAdmin';
+import { logger } from '../../_lib/logger';
+import { getClientIp, rateLimitOrThrow } from '../../_lib/rateLimit';
 
 function isAuthorized(req: VercelRequest): boolean {
   const cronSecret = process.env.CRON_SECRET?.trim();

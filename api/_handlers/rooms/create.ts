@@ -1,16 +1,16 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { z } from 'zod';
 import crypto from 'node:crypto';
-import { getSupabaseAdmin } from '../_lib/supabaseAdmin';
-import { generateRoomCode, generateGuestToken, hashToken, setGuestTokenCookie } from '../_lib/auth';
-import { ensureRequestId, handleError, ok, requireMethod, conflict } from '../_lib/http';
-import { readJsonBody } from '../_lib/request';
-import { getCategory } from '../../shared/categories';
-import { MAX_DISPLAY_NAME_LENGTH } from '../../shared/constants';
-import { logger } from '../_lib/logger';
-import { rateLimitOrThrow, getClientIp } from '../_lib/rateLimit';
-import { createMatchShell, createTurnForMatch, endMatchAsTechnicalFailure } from '../_lib/game';
-import { getPublicRoomState } from '../_lib/state';
+import { getSupabaseAdmin } from '../../_lib/supabaseAdmin';
+import { generateRoomCode, generateGuestToken, hashToken, setGuestTokenCookie } from '../../_lib/auth';
+import { ensureRequestId, handleError, ok, requireMethod, conflict } from '../../_lib/http';
+import { readJsonBody } from '../../_lib/request';
+import { getCategory } from '../../../shared/categories';
+import { MAX_DISPLAY_NAME_LENGTH } from '../../../shared/constants';
+import { logger } from '../../_lib/logger';
+import { rateLimitOrThrow, getClientIp } from '../../_lib/rateLimit';
+import { createMatchShell, createTurnForMatch, endMatchAsTechnicalFailure } from '../../_lib/game';
+import { getPublicRoomState } from '../../_lib/state';
 
 const schema = z.object({
   categoryId: z.string().min(1),

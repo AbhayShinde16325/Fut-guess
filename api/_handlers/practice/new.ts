@@ -1,13 +1,13 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import crypto from 'node:crypto';
 import { z } from 'zod';
-import { getCategory } from '../../shared/categories';
-import { getSupabaseAdmin } from '../_lib/supabaseAdmin';
-import { selectFootballerForTurn } from '../_lib/game';
-import { ensureRequestId, handleError, json, requireMethod } from '../_lib/http';
-import { readJsonBody } from '../_lib/request';
-import { getClientIp, rateLimitOrThrow } from '../_lib/rateLimit';
-import { logger } from '../_lib/logger';
+import { getCategory } from '../../../shared/categories';
+import { getSupabaseAdmin } from '../../_lib/supabaseAdmin';
+import { selectFootballerForTurn } from '../../_lib/game';
+import { ensureRequestId, handleError, json, requireMethod } from '../../_lib/http';
+import { readJsonBody } from '../../_lib/request';
+import { getClientIp, rateLimitOrThrow } from '../../_lib/rateLimit';
+import { logger } from '../../_lib/logger';
 
 const schema = z.object({ categoryId: z.string().min(1) });
 
