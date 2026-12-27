@@ -28,7 +28,7 @@ shared/                 Shared types/categories/constants
 src/                    React frontend
 supabase/migrations/    SQL schema + RLS/views/storage bucket
 ```
-
+![Architecture](image.png)
 ## Setup
 
 1. Install dependencies:
@@ -179,3 +179,5 @@ The `scripts/import-transfermarkt.py` importer reads the public [Transfermarkt d
 - `npm run build` - typecheck/build
 - `npm run typecheck` - TypeScript check
 - `npm run lint` - ESLint
+![alt text](image-1.png)
+![alt text](image-2.png)
